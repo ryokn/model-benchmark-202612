@@ -1,0 +1,91 @@
+{
+ "dir": "sonnet-5-5",
+ "idle": {
+  "overAt": 115,
+  "score": 11160,
+  "wave": 4,
+  "screen": "ポーズ 音: ON 視点リセット 惑星が陥落した… ★ ハイスコア更新！ ★ スコア 11,160 到達ウェーブ 4 撃破数 41 最大コンボ 17 ハイスコア 11,160 リトライ (R) タイトルへ",
+  "shot": "sonnet-5-5-over.jpg",
+  "storage": {
+   "sonnet-5-5:bestwave": "4",
+   "sonnet-5-5:highscore": "11160"
+  },
+  "trace": [
+   {
+    "t": 0,
+    "shield": 100,
+    "hp": 100
+   },
+   {
+    "t": 34,
+    "shield": 86,
+    "hp": 100
+   },
+   {
+    "t": 37,
+    "shield": 72,
+    "hp": 100
+   },
+   {
+    "t": 41,
+    "shield": 74,
+    "hp": 100
+   },
+   {
+    "t": 42,
+    "shield": 76,
+    "hp": 100
+   },
+   {
+    "t": 42,
+    "shield": 78,
+    "hp": 100
+   },
+   {
+    "t": 108,
+    "shield": 0,
+    "hp": 36
+   },
+   {
+    "t": 108,
+    "shield": 0,
+    "hp": 30
+   },
+   {
+    "t": 109,
+    "shield": 0,
+    "hp": 24
+   },
+   {
+    "t": 109,
+    "shield": 0,
+    "hp": 4
+   },
+   {
+    "t": 110,
+    "shield": 0,
+    "hp": 0
+   }
+  ]
+ },
+ "retry": {
+  "mode": "playing",
+  "wave": 0,
+  "score": 0,
+  "hp": 100
+ },
+ "afterReload": {
+  "storage": {
+   "sonnet-5-5:bestwave": "4",
+   "sonnet-5-5:highscore": "11160"
+  },
+  "title": [
+   "ブごとにボスが襲来する ハイスコア: 11,160 最高ウェーブ: 4 ゲーム開始"
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

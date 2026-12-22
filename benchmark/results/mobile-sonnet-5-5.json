@@ -1,0 +1,249 @@
+{
+ "dir": "sonnet-5-5",
+ "portrait": {
+  "titleLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "ポーズ",
+     "w": 64,
+     "h": 34,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "音: ON",
+     "w": 67,
+     "h": 34,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "視点リセット",
+     "w": 104,
+     "h": 34,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "ゲーム開始 (Enter",
+     "w": 194,
+     "h": 46,
+     "inView": false,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 6,
+   "sounds": 65
+  },
+  "playLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "ポーズ",
+     "w": 64,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "音: ON",
+     "w": 67,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "視点リセット",
+     "w": 104,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "twoFingerDrag": {
+   "from": [
+    0.628,
+    0.38,
+    560
+   ],
+   "to": [
+    0.628,
+    0.38,
+    560
+   ]
+  },
+  "pinch": {
+   "from": [
+    0.628,
+    0.38,
+    560
+   ],
+   "to": [
+    0.628,
+    0.38,
+    560
+   ]
+  },
+  "rotates": false,
+  "zooms": false,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "special": "ok",
+   "mute": "ok",
+   "muteKeys": "{\"sonnet-5-5:muted\":\"1\"}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "landscape": {
+  "titleLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "ポーズ",
+     "w": 64,
+     "h": 34,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "音: ON",
+     "w": 67,
+     "h": 34,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "視点リセット",
+     "w": 104,
+     "h": 34,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "ゲーム開始 (Enter",
+     "w": 194,
+     "h": 46,
+     "inView": false,
+     "hit": false
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "swipesToStart": 1,
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 5,
+   "sounds": 66
+  },
+  "playLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "ポーズ",
+     "w": 64,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "音: ON",
+     "w": 67,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "視点リセット",
+     "w": 104,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "twoFingerDrag": {
+   "from": [
+    0.902,
+    0.38,
+    560
+   ],
+   "to": [
+    0.902,
+    0.38,
+    560
+   ]
+  },
+  "pinch": {
+   "from": [
+    0.902,
+    0.38,
+    560
+   ],
+   "to": [
+    0.902,
+    0.38,
+    560
+   ]
+  },
+  "rotates": false,
+  "zooms": false,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "special": "ok",
+   "mute": "ok",
+   "muteKeys": "{\"sonnet-5-5:muted\":\"1\"}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "controlPinchScale": 5
+}

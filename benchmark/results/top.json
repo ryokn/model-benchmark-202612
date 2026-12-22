@@ -1,0 +1,211 @@
+{
+ "pages": {
+  "file": {
+   "views": {
+    "desktop": {
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "tablet": {
+     "scrolledBySwipe": true,
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "phone": {
+     "scrolledBySwipe": true,
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "phone-landscape": {
+     "scrolledBySwipe": true,
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    }
+   },
+   "games": {
+    "opus-5-6": {
+     "title": "暁の環 — 3D軌道防衛シミュレーション",
+     "canvas": 2,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "sonnet-5-6": {
+     "title": "蒼環防衛戦 — 3D軌道防衛（Claude Sonnet 5.6）",
+     "canvas": 3,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "opus-5-5": {
+     "title": "軌道防衛アイギス — Claude Opus 5.5",
+     "canvas": 2,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "sonnet-5-5": {
+     "title": "オービタル・ガーディアン — 3D 軌道防衛（Claude Sonnet 5.5）",
+     "canvas": 1,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "gpt-6-3-astra": {
+     "title": "ORBITAL GUARD | 軌道防衛シミュレーション",
+     "canvas": 1,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    }
+   },
+   "links": [
+    "opus-5-6/index.html",
+    "sonnet-5-6/index.html",
+    "opus-5-5/index.html",
+    "sonnet-5-5/index.html",
+    "gpt-6-3-astra/index.html"
+   ]
+  },
+  "subpath": {
+   "views": {
+    "desktop": {
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "tablet": {
+     "scrolledBySwipe": true,
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "phone": {
+     "scrolledBySwipe": true,
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "phone-landscape": {
+     "scrolledBySwipe": true,
+     "images": 5,
+     "overflowX": 0,
+     "minButton": 49,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    }
+   },
+   "games": {
+    "opus-5-6": {
+     "title": "暁の環 — 3D軌道防衛シミュレーション",
+     "canvas": 2,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "sonnet-5-6": {
+     "title": "蒼環防衛戦 — 3D軌道防衛（Claude Sonnet 5.6）",
+     "canvas": 3,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "opus-5-5": {
+     "title": "軌道防衛アイギス — Claude Opus 5.5",
+     "canvas": 2,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "sonnet-5-5": {
+     "title": "オービタル・ガーディアン — 3D 軌道防衛（Claude Sonnet 5.5）",
+     "canvas": 1,
+     "log": {
+      "errors": [],
+      "warnings": [],
+      "external": []
+     }
+    },
+    "gpt-6-3-astra": {
+     "title": "ORBITAL GUARD | 軌道防衛シミュレーション",
+     "canvas": 1,
+     "log": {
+      "errors": [
+       "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:56995/favicon.ico"
+      ],
+      "warnings": [],
+      "external": []
+     }
+    }
+   },
+   "links": [
+    "opus-5-6/index.html",
+    "sonnet-5-6/index.html",
+    "opus-5-5/index.html",
+    "sonnet-5-5/index.html",
+    "gpt-6-3-astra/index.html"
+   ]
+  }
+ },
+ "missing": [
+  "/favicon.ico"
+ ]
+}

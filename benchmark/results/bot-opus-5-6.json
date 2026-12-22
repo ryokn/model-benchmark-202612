@@ -1,0 +1,299 @@
+{
+ "dir": "opus-5-6",
+ "bot": {
+  "seconds": 156,
+  "fps": 52,
+  "end": {
+   "mode": "playing",
+   "wave": 6,
+   "score": 75830,
+   "hp": 100,
+   "kills": 81
+  },
+  "maxCombo": 43,
+  "enemyTypes": [
+   "meteor",
+   "drone",
+   "boulder",
+   "frag",
+   "gunship",
+   "hunter",
+   "boss",
+   "gen"
+  ],
+  "powers": [
+   "強化:cool",
+   "rapid",
+   "強化:rate",
+   "slow",
+   "強化:splash",
+   "spread",
+   "強化:sreg"
+  ],
+  "bossAppearedAt": 125,
+  "bossClearedAt": 150,
+  "trace": [
+   {
+    "t": 0,
+    "wave": 1,
+    "hp": 100,
+    "shield": 60,
+    "score": 0,
+    "combo": 0
+   },
+   {
+    "t": 5,
+    "wave": 1,
+    "hp": 100,
+    "shield": 60,
+    "score": 100,
+    "combo": 1
+   },
+   {
+    "t": 10,
+    "wave": 1,
+    "hp": 100,
+    "shield": 60,
+    "score": 300,
+    "combo": 2
+   },
+   {
+    "t": 15,
+    "wave": 1,
+    "hp": 100,
+    "shield": 60,
+    "score": 400,
+    "combo": 3
+   },
+   {
+    "t": 20,
+    "wave": 1,
+    "hp": 100,
+    "shield": 60,
+    "score": 950,
+    "combo": 7
+   },
+   {
+    "t": 25,
+    "wave": 2,
+    "hp": 100,
+    "shield": 60,
+    "score": 2300,
+    "combo": 8
+   },
+   {
+    "t": 30,
+    "wave": 2,
+    "hp": 100,
+    "shield": 60,
+    "score": 2450,
+    "combo": 9
+   },
+   {
+    "t": 35,
+    "wave": 2,
+    "hp": 100,
+    "shield": 60,
+    "score": 3330,
+    "combo": 13
+   },
+   {
+    "t": 40,
+    "wave": 2,
+    "hp": 100,
+    "shield": 60,
+    "score": 4070,
+    "combo": 16
+   },
+   {
+    "t": 45,
+    "wave": 2,
+    "hp": 100,
+    "shield": 60,
+    "score": 5330,
+    "combo": 20
+   },
+   {
+    "t": 50,
+    "wave": 2,
+    "hp": 100,
+    "shield": 60,
+    "score": 5330,
+    "combo": 0
+   },
+   {
+    "t": 55,
+    "wave": 2,
+    "hp": 100,
+    "shield": 52,
+    "score": 5580,
+    "combo": 1
+   },
+   {
+    "t": 60,
+    "wave": 3,
+    "hp": 100,
+    "shield": 48,
+    "score": 6980,
+    "combo": 1
+   },
+   {
+    "t": 65,
+    "wave": 3,
+    "hp": 100,
+    "shield": 59,
+    "score": 7380,
+    "combo": 1
+   },
+   {
+    "t": 70,
+    "wave": 3,
+    "hp": 100,
+    "shield": 60,
+    "score": 7580,
+    "combo": 3
+   },
+   {
+    "t": 75,
+    "wave": 3,
+    "hp": 100,
+    "shield": 60,
+    "score": 7980,
+    "combo": 6
+   },
+   {
+    "t": 80,
+    "wave": 3,
+    "hp": 100,
+    "shield": 60,
+    "score": 9760,
+    "combo": 12
+   },
+   {
+    "t": 85,
+    "wave": 3,
+    "hp": 100,
+    "shield": 60,
+    "score": 12280,
+    "combo": 16
+   },
+   {
+    "t": 90,
+    "wave": 4,
+    "hp": 100,
+    "shield": 60,
+    "score": 12280,
+    "combo": 16
+   },
+   {
+    "t": 95,
+    "wave": 4,
+    "hp": 100,
+    "shield": 60,
+    "score": 12280,
+    "combo": 0
+   },
+   {
+    "t": 100,
+    "wave": 4,
+    "hp": 100,
+    "shield": 60,
+    "score": 13170,
+    "combo": 5
+   },
+   {
+    "t": 105,
+    "wave": 4,
+    "hp": 100,
+    "shield": 60,
+    "score": 14310,
+    "combo": 11
+   },
+   {
+    "t": 110,
+    "wave": 4,
+    "hp": 100,
+    "shield": 60,
+    "score": 15450,
+    "combo": 16
+   },
+   {
+    "t": 115,
+    "wave": 4,
+    "hp": 100,
+    "shield": 60,
+    "score": 17540,
+    "combo": 21
+   },
+   {
+    "t": 120,
+    "wave": 4,
+    "hp": 100,
+    "shield": 52,
+    "score": 20630,
+    "combo": 25
+   },
+   {
+    "t": 125,
+    "wave": 5,
+    "hp": 100,
+    "shield": 52,
+    "score": 20630,
+    "combo": 25
+   },
+   {
+    "t": 130,
+    "wave": 5,
+    "hp": 100,
+    "shield": 60,
+    "score": 23430,
+    "combo": 26
+   },
+   {
+    "t": 135,
+    "wave": 5,
+    "hp": 100,
+    "shield": 60,
+    "score": 27070,
+    "combo": 29
+   },
+   {
+    "t": 140,
+    "wave": 5,
+    "hp": 100,
+    "shield": 54,
+    "score": 33870,
+    "combo": 32
+   },
+   {
+    "t": 145,
+    "wave": 5,
+    "hp": 100,
+    "shield": 60,
+    "score": 38270,
+    "combo": 33
+   },
+   {
+    "t": 150,
+    "wave": 5,
+    "hp": 100,
+    "shield": 60,
+    "score": 72830,
+    "combo": 41
+   },
+   {
+    "t": 156,
+    "wave": 6,
+    "hp": 100,
+    "shield": 60,
+    "score": 75830,
+    "combo": 43
+   }
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

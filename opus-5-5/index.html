@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>軌道防衛アイギス — Claude Opus 5.5</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --cyan: #6fe3ff; --amber: #ffc46b; --red: #ff5a6e; --green: #6dff9c; --panel: rgba(8, 16, 30, 0.72); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #03060d; color: #e8f1ff;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+    user-select: none; -webkit-user-select: none; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #gl { cursor: crosshair; }
+  body.playing #gl { cursor: none; }
+  #hud2d { pointer-events: none; }
+  .hidden { display: none !important; }
+
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  .panel { position: absolute; background: var(--panel); border: 1px solid rgba(111, 227, 255, 0.25); border-radius: 10px; padding: 10px 14px;
+    backdrop-filter: blur(3px); text-shadow: 0 0 6px rgba(0, 0, 0, 0.8); }
+  #tl { top: 12px; left: 12px; min-width: 190px; }
+  .lbl { font-size: 11px; letter-spacing: 0.15em; color: var(--cyan); opacity: 0.85; }
+  #score { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .sub { font-size: 13px; opacity: 0.85; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  #tr { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; pointer-events: auto; }
+  button { font: inherit; color: #e8f1ff; background: rgba(15, 35, 60, 0.85); border: 1px solid rgba(111, 227, 255, 0.45); border-radius: 8px;
+    padding: 7px 14px; cursor: pointer; font-size: 14px; }
+  button:hover { background: rgba(35, 75, 120, 0.95); border-color: var(--cyan); }
+  button.primary { background: linear-gradient(180deg, #1e7fb0, #0f4c78); border-color: var(--cyan); font-size: 18px; padding: 11px 34px; font-weight: 700; letter-spacing: 0.1em; }
+  button.primary:hover { background: linear-gradient(180deg, #2a9bd4, #15608f); }
+
+  #bl { bottom: 12px; left: 12px; width: 280px; }
+  .bar { height: 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin: 3px 0 8px; border: 1px solid rgba(255, 255, 255, 0.12); }
+  .bar i { display: block; height: 100%; width: 100%; transition: width 0.12s linear; }
+  #shieldFill { background: linear-gradient(90deg, #2a8cff, #6fe3ff); }
+  #hpFill { background: linear-gradient(90deg, #ff4d6a, #ffb86b); }
+  .barrow { display: flex; justify-content: space-between; font-size: 12px; }
+  .barrow span:last-child { font-variant-numeric: tabular-nums; opacity: 0.85; }
+
+  #br { bottom: 12px; right: 12px; min-width: 200px; font-size: 13px; }
+  .pw { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+  .pw b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); }
+  .pw .t { margin-left: auto; font-variant-numeric: tabular-nums; opacity: 0.85; }
+  #novaRow { color: #fff; }
+
+  #bossbar { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: min(520px, 50vw); text-align: center; }
+  #bossbar .name { font-size: 13px; letter-spacing: 0.3em; color: #ff8fb0; text-shadow: 0 0 8px #ff3d7a; }
+  #bossbar .bar { height: 14px; }
+  #bossFill { background: linear-gradient(90deg, #ff2f6a, #ff9a3d); }
+
+  #combo { position: absolute; right: 18px; top: 38%; text-align: right; transition: opacity 0.2s; }
+  #combo .n { font-size: 42px; font-weight: 800; color: var(--amber); text-shadow: 0 0 14px rgba(255, 170, 60, 0.7); line-height: 1; }
+  #combo .m { font-size: 16px; color: #fff; }
+  #combo .bar { width: 140px; height: 5px; margin-left: auto; }
+  #comboFill { background: var(--amber); }
+
+  #banner { position: absolute; left: 0; right: 0; top: 26%; text-align: center; opacity: 0; }
+  #banner.show { animation: banner 2.4s ease-out forwards; }
+  #banner .main { font-size: clamp(28px, 5vw, 54px); font-weight: 800; letter-spacing: 0.12em; text-shadow: 0 0 18px rgba(111, 227, 255, 0.8); }
+  #banner .subt { font-size: clamp(14px, 2vw, 20px); margin-top: 6px; color: var(--amber); }
+  #banner.warn .main { color: #ff6d8a; text-shadow: 0 0 18px rgba(255, 40, 80, 0.9); }
+  @keyframes banner { 0% { opacity: 0; transform: scale(1.3); } 10% { opacity: 1; transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+  #help { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: max(200px, calc(100vw - 640px)); text-align: center; font-size: 12px; line-height: 1.6; opacity: 0.6; }
+  @media (max-width: 960px) { #help { display: none; } }
+
+  #dmg { position: fixed; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 160px 40px rgba(255, 30, 60, 0.85); }
+  #floaters { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .fl { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: 16px; white-space: nowrap; text-shadow: 0 0 6px #000, 0 0 10px rgba(0, 0, 0, 0.6);
+    animation: fl 0.9s ease-out forwards; }
+  @keyframes fl { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); } 100% { opacity: 0; transform: translate(-50%, -160%) scale(0.95); } }
+
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(3, 8, 20, 0.45), rgba(0, 0, 0, 0.78)); }
+  .card { background: rgba(8, 18, 34, 0.88); border: 1px solid rgba(111, 227, 255, 0.35); border-radius: 16px; padding: 28px 36px; max-width: min(680px, 92vw);
+    max-height: 92vh; overflow: auto; text-align: center; box-shadow: 0 0 60px rgba(40, 140, 255, 0.2); }
+  .card h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); letter-spacing: 0.12em; background: linear-gradient(180deg, #fff, #6fe3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card h2 { margin: 0 0 10px; font-size: 32px; letter-spacing: 0.15em; }
+  .tag { font-size: 13px; color: var(--cyan); letter-spacing: 0.3em; margin: 4px 0 16px; }
+  .card p { line-height: 1.7; margin: 8px 0; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; text-align: left; font-size: 14px; margin: 14px auto; max-width: 480px; }
+  .keys kbd { font-family: inherit; background: rgba(111, 227, 255, 0.12); border: 1px solid rgba(111, 227, 255, 0.35); border-radius: 5px; padding: 1px 7px; font-size: 13px; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 13px; margin: 10px 0 16px; opacity: 0.9; }
+  .legend span::before { content: "◆ "; color: var(--c); }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .big { font-size: 40px; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; }
+  .newrec { color: var(--green); font-weight: 700; letter-spacing: 0.2em; animation: blink 0.8s infinite alternate; }
+  @keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
+  .stats { display: grid; grid-template-columns: auto auto; gap: 4px 20px; justify-content: center; font-size: 15px; margin: 10px 0; }
+  .stats span:nth-child(odd) { text-align: right; opacity: 0.75; }
+  .stats span:nth-child(even) { text-align: left; font-variant-numeric: tabular-nums; }
+  #err { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+  @media (max-width: 640px) {
+    #tl { min-width: 0; padding: 8px 10px; } #score { font-size: 22px; }
+    #bl { width: 180px; } #br { min-width: 150px; } #help { display: none; }
+    button { padding: 6px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud2d"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="tl" class="panel">
+    <div class="lbl">スコア</div>
+    <div id="score">0</div>
+    <div class="sub">ハイスコア <span id="hi">0</span></div>
+    <div class="sub">ウェーブ <span id="wave">1</span> ／ 撃破 <span id="kills">0</span></div>
+  </div>
+  <div id="tr">
+    <button id="btnMute" type="button">音: オン</button>
+    <button id="btnPause" type="button">ポーズ</button>
+  </div>
+  <div id="bossbar" class="hidden">
+    <div class="name">母艦 ── ヴォイドクラウン</div>
+    <div class="bar"><i id="bossFill"></i></div>
+  </div>
+  <div id="bl" class="panel">
+    <div class="barrow"><span>シールド</span><span id="shieldTxt">100</span></div>
+    <div class="bar"><i id="shieldFill"></i></div>
+    <div class="barrow"><span>惑星 HP</span><span id="hpTxt">100</span></div>
+    <div class="bar" style="margin-bottom:0"><i id="hpFill"></i></div>
+  </div>
+  <div id="br" class="panel">
+    <div class="lbl">パワーアップ</div>
+    <div id="pwList"><div class="pw" style="opacity:.5">なし</div></div>
+    <div class="pw" id="novaRow"><b style="background:#fff"></b>ノヴァ（Space）<span class="t" id="novaTxt">×1</span></div>
+    <div class="pw"><b style="background:#9fb4c8"></b>防衛衛星<span class="t" id="satTxt">3 基</span></div>
+  </div>
+  <div id="combo" style="opacity:0">
+    <div class="n" id="comboN">0</div>
+    <div class="m">コンボ <span id="comboM">×1.0</span></div>
+    <div class="bar"><i id="comboFill"></i></div>
+  </div>
+  <div id="banner"><div class="main" id="bannerMain"></div><div class="subt" id="bannerSub"></div></div>
+  <div id="help">左クリック: 射撃 ／ 右ドラッグ: カメラ ／ ホイール: ズーム ／ A・D: 衛星リング回転 ／ W・S: リング傾斜 ／ P: ポーズ ／ M: ミュート</div>
+</div>
+<div id="dmg"></div>
+<div id="floaters"></div>
+
+<div id="title" class="overlay">
+  <div class="card">
+    <h1>軌道防衛アイギス</h1>
+    <div class="tag">ORBITAL DEFENSE SIMULATION</div>
+    <p>周回軌道に配置した防衛衛星を操り、母星に迫る隕石と敵機を迎撃せよ。<br>シールドが尽き、惑星 HP が 0 になると作戦失敗。</p>
+    <div class="keys">
+      <kbd>マウス移動</kbd><span>照準（敵の近くでは自動ロックオン）</span>
+      <kbd>左クリック／長押し</kbd><span>射撃（射線の通る衛星から発射）</span>
+      <kbd>右ドラッグ／矢印キー</kbd><span>カメラ回転（Shift+左ドラッグも可）</span>
+      <kbd>ホイール／Z・X</kbd><span>ズーム</span>
+      <kbd>A・D</kbd><span>衛星リングを回転</span>
+      <kbd>W・S</kbd><span>衛星リングを傾ける</span>
+      <kbd>Space</kbd><span>ノヴァ（周囲の敵を一掃する衝撃波）</span>
+      <kbd>P／Esc</kbd><span>ポーズ</span>
+      <kbd>M</kbd><span>ミュート切替</span>
+    </div>
+    <div class="legend">
+      <span style="--c:#b9a48f">隕石（直進・大型は分裂）</span>
+      <span style="--c:#b46bff">旋回機（螺旋接近）</span>
+      <span style="--c:#ff9a3d">突撃機（溜めて突進）</span>
+      <span style="--c:#ff4d6a">砲撃機（周回して砲撃）</span>
+      <span style="--c:#ff3d9a">母艦（5 ウェーブごと）</span>
+    </div>
+    <p style="font-size:13px;opacity:.85">パワーアップのカプセルは<b>撃って回収</b>：<span style="color:#ffd84a">連射</span>・<span style="color:#58c8ff">拡散弾</span>・<span style="color:#5dff85">修復</span>・<span style="color:#ff77e6">自動迎撃</span>・ノヴァ</p>
+    <p class="sub">ハイスコア: <b id="titleHi">0</b>（最高到達ウェーブ <span id="titleWave">0</span>）</p>
+    <div class="btns"><button id="btnStart" class="primary" type="button">出撃する</button></div>
+    <p class="sub" style="margin-top:10px">Enter キーでも開始できます</p>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <div class="card">
+    <h2>ポーズ中</h2>
+    <p>P または Esc で再開</p>
+    <div class="btns">
+      <button id="btnResume" class="primary" type="button">再開</button>
+      <button id="btnRetry1" type="button">最初からやり直す</button>
+      <button id="btnTitle1" type="button">タイトルへ</button>
+    </div>
+  </div>
+</div>
+
+<div id="over" class="overlay hidden">
+  <div class="card">
+    <h2 style="color:#ff6d8a">作戦失敗</h2>
+    <p>母星は陥落した……</p>
+    <div class="big" id="overScore">0</div>
+    <div id="overNew" class="newrec hidden">ハイスコア更新！</div>
+    <div class="stats">
+      <span>到達ウェーブ</span><span id="overWave">0</span>
+      <span>撃破数</span><span id="overKills">0</span>
+      <span>最大コンボ</span><span id="overCombo">0</span>
+      <span>ハイスコア</span><span id="overHi">0</span>
+    </div>
+    <div class="btns">
+      <button id="btnRetry2" class="primary" type="button">リトライ</button>
+      <button id="btnTitle2" type="button">タイトルへ</button>
+    </div>
+    <p class="sub" style="margin-top:10px">R キーまたは Enter でもリトライできます</p>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

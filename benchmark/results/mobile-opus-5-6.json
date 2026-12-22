@@ -1,0 +1,364 @@
+{
+ "dir": "opus-5-6",
+ "portrait": {
+  "titleLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "消音を切り替える",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "一時停止",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "索敵",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "重力波",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "誘導弾",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "見習い",
+     "w": 113,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "標準",
+     "w": 114,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "熟練",
+     "w": 114,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "出撃する",
+     "w": 126,
+     "h": 48,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "操作と敵の図鑑",
+     "w": 144,
+     "h": 48,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 2,
+   "sounds": 99
+  },
+  "playLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "消音を切り替える",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "一時停止",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "索敵",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "重力波",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "誘導弾",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": [
+    "第一波"
+   ]
+  },
+  "twoFingerDrag": {
+   "from": [
+    -0.559,
+    0.24,
+    46
+   ],
+   "to": [
+    -1.359,
+    0.24,
+    50.226
+   ]
+  },
+  "pinch": {
+   "from": [
+    -1.359,
+    0.24,
+    50.226
+   ],
+   "to": [
+    -1.359,
+    0.24,
+    24
+   ]
+  },
+  "rotates": true,
+  "zooms": true,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "special": "ok",
+   "mute": "ok",
+   "muteKeys": "{\"opus-5-6:settings\":\"{\\\"muted\\\":true,\\\"bgm\\\":true,\\\"volume\\\":0.8,\\\"shake\\\":true,\\\"diff\\\":\\\"normal\\\",\\\"hints\\\":{\\\"aim\\\":1,\\\"cam\\\":1,\\\"missile\\\":1}}\"}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "landscape": {
+  "titleLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "消音を切り替える",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "一時停止",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "索敵",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "重力波",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "誘導弾",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": false
+    },
+    {
+     "t": "見習い",
+     "w": 122,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "標準",
+     "w": 123,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "熟練",
+     "w": 123,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "出撃する",
+     "w": 126,
+     "h": 48,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "操作と敵の図鑑",
+     "w": 144,
+     "h": 48,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 0,
+   "sounds": 103
+  },
+  "playLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "消音を切り替える",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "一時停止",
+     "w": 40,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "索敵",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "重力波",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "誘導弾",
+     "w": 68,
+     "h": 56,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": [
+    "第一波"
+   ]
+  },
+  "twoFingerDrag": {
+   "from": [
+    -0.553,
+    0.24,
+    46
+   ],
+   "to": [
+    -1.353,
+    0.24,
+    50.226
+   ]
+  },
+  "pinch": {
+   "from": [
+    -1.353,
+    0.24,
+    50.226
+   ],
+   "to": [
+    -1.353,
+    0.24,
+    24
+   ]
+  },
+  "rotates": true,
+  "zooms": true,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "special": "ok",
+   "mute": "ok",
+   "muteKeys": "{\"opus-5-6:settings\":\"{\\\"muted\\\":true,\\\"bgm\\\":true,\\\"volume\\\":0.8,\\\"shake\\\":true,\\\"diff\\\":\\\"normal\\\",\\\"hints\\\":{\\\"aim\\\":1,\\\"cam\\\":1,\\\"missile\\\":1}}\"}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "controlPinchScale": 5
+}

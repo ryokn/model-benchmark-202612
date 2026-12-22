@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オービタル・ガーディアン — 3D 軌道防衛（Claude Sonnet 5.5）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D 軌道防衛ゲーム画面"></canvas>
+
+<div id="topbar">
+  <button id="btn-pause" type="button" title="ポーズ (P / Esc)">ポーズ</button>
+  <button id="btn-mute" type="button" title="ミュート切替 (M)">音: ON</button>
+  <button id="btn-cam" type="button" title="カメラをリセット (C)">視点リセット</button>
+</div>
+
+<section id="title" class="overlay">
+  <div class="panel">
+    <p class="kicker">3D ORBITAL DEFENSE</p>
+    <h1>オービタル・ガーディアン</h1>
+    <p class="lead">青い惑星を周回する防衛衛星を操り、飛来する隕石と敵機の大群から星を守り抜け。</p>
+    <div class="cols">
+      <div>
+        <h2>操作</h2>
+        <ul class="keys">
+          <li><kbd>マウス移動</kbd> 照準（敵に近づくとロックオン）</li>
+          <li><kbd>左クリック</kbd> / <kbd>Space</kbd> 射撃（長押しで連射）</li>
+          <li><kbd>A</kbd><kbd>D</kbd> 衛星を軌道上で移動</li>
+          <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> / <kbd>Q</kbd><kbd>E</kbd> 軌道リング切替</li>
+          <li><kbd>右ドラッグ</kbd> / <kbd>矢印キー</kbd> カメラ回転</li>
+          <li><kbd>ホイール</kbd> / <kbd>+</kbd><kbd>-</kbd> ズーム</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd> ポーズ　<kbd>M</kbd> ミュート</li>
+        </ul>
+      </div>
+      <div>
+        <h2>ヒント</h2>
+        <ul class="tips">
+          <li>敵を連続で倒すとコンボ倍率が上がる</li>
+          <li>落ちてくるアイテムは撃つか、衛星で拾う</li>
+          <li>惑星はシールド → 耐久の順に削られる</li>
+          <li>5 ウェーブごとにボスが襲来する</li>
+        </ul>
+        <p id="title-hi" class="hi">ハイスコア: 0</p>
+      </div>
+    </div>
+    <button id="btn-start" class="primary" type="button">ゲーム開始 (Enter)</button>
+  </div>
+</section>
+
+<section id="pause" class="overlay hidden">
+  <div class="panel small">
+    <h1>ポーズ中</h1>
+    <p>P / Esc で再開できます。</p>
+    <div class="row">
+      <button id="btn-resume" class="primary" type="button">再開</button>
+      <button id="btn-quit" type="button">タイトルへ</button>
+    </div>
+  </div>
+</section>
+
+<section id="gameover" class="overlay hidden">
+  <div class="panel small">
+    <h1>惑星が陥落した…</h1>
+    <p id="go-newrec" class="newrec hidden">★ ハイスコア更新！ ★</p>
+    <table class="result">
+      <tr><th>スコア</th><td id="go-score">0</td></tr>
+      <tr><th>到達ウェーブ</th><td id="go-wave">1</td></tr>
+      <tr><th>撃破数</th><td id="go-kills">0</td></tr>
+      <tr><th>最大コンボ</th><td id="go-combo">0</td></tr>
+      <tr><th>ハイスコア</th><td id="go-hi">0</td></tr>
+    </table>
+    <div class="row">
+      <button id="btn-retry" class="primary" type="button">リトライ (R)</button>
+      <button id="btn-title" type="button">タイトルへ</button>
+    </div>
+  </div>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff">このゲームには JavaScript が必要です。</p></noscript>
+
+<script src="js/audio.js"></script>
+<script src="js/render3d.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

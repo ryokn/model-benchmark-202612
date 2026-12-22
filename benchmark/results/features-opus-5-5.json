@@ -1,0 +1,149 @@
+{
+ "dir": "opus-5-5",
+ "title": {
+  "shot": "opus-5-5-title.jpg",
+  "text": "軌道防衛アイギス\nORBITAL DEFENSE SIMULATION\n\n周回軌道に配置した防衛衛星を操り、母星に迫る隕石と敵機を迎撃せよ。\nシールドが尽き、惑",
+  "lang": "ja"
+ },
+ "started": "playing",
+ "camera": {
+  "before": [
+   -2.5293279999999996,
+   0.32,
+   28
+  ],
+  "afterRightDrag": [
+   -3.4893280000000004,
+   0.6199999999999999,
+   28
+  ],
+  "afterWheel": [
+   -3.4893280000000004,
+   0.6199999999999999,
+   23.387565919515616
+  ],
+  "rotates": true,
+  "zooms": true
+ },
+ "audio": {
+  "state": "running",
+  "startsIn1500ms": 20,
+  "peakOn": 0.0468,
+  "peakMuted": 0,
+  "peakUnmuted": 0.0482
+ },
+ "pause": {
+  "mode": "paused",
+  "frozen": true,
+  "shot": "opus-5-5-pause.jpg",
+  "resumed": "playing"
+ },
+ "fps": 59,
+ "resize": [
+  {
+   "size": [
+    800,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     800,
+     900,
+     1600,
+     1800
+    ],
+    [
+     "hud2d",
+     800,
+     900,
+     1600,
+     1800
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     1920,
+     1080,
+     3840,
+     2160
+    ],
+    [
+     "hud2d",
+     1920,
+     1080,
+     3840,
+     2160
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    480,
+    800
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     480,
+     800,
+     960,
+     1600
+    ],
+    [
+     "hud2d",
+     480,
+     800,
+     960,
+     1600
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     1440,
+     900,
+     2880,
+     1800
+    ],
+    [
+     "hud2d",
+     1440,
+     900,
+     2880,
+     1800
+    ]
+   ],
+   "outside": []
+  }
+ ],
+ "mode": "playing",
+ "storageKeys": [
+  "opus-5-5:muted"
+ ],
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

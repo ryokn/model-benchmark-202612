@@ -1,0 +1,92 @@
+{
+ "dir": "opus-5-6",
+ "idle": {
+  "overAt": 85,
+  "score": 3150,
+  "wave": 3,
+  "screen": "3,150 最高記録 3,150 0連続×1 第三波 残敵 4 障壁 0 地表 0 発熱 左クリック 誘導弾 Space 重力波 E 環、墜つ 3,150 最高記録を更新 到達 第三波 撃破 10 命中率 58% 最大連続 9 防衛時間 1:18 もう一度守る タイトルへ戻る",
+  "shot": "opus-5-6-over.jpg",
+  "storage": {
+   "opus-5-6:highscores": "[{\"score\":3150,\"wave\":3,\"diff\":\"normal\"}]",
+   "opus-5-6:settings": "{\"muted\":false,\"bgm\":true,\"volume\":0.8,\"shake\":true,\"diff\":\"normal\",\"hints\":{\"aim\":1,\"cam\":1,\"missile\":1}}"
+  },
+  "trace": [
+   {
+    "t": 0,
+    "shield": 60,
+    "hp": 100
+   },
+   {
+    "t": 38,
+    "shield": 54,
+    "hp": 100
+   },
+   {
+    "t": 39,
+    "shield": 42,
+    "hp": 100
+   },
+   {
+    "t": 42,
+    "shield": 34,
+    "hp": 100
+   },
+   {
+    "t": 44,
+    "shield": 26,
+    "hp": 100
+   },
+   {
+    "t": 45,
+    "shield": 18,
+    "hp": 100
+   },
+   {
+    "t": 78,
+    "shield": 0,
+    "hp": 18
+   },
+   {
+    "t": 78,
+    "shield": 0,
+    "hp": 12
+   },
+   {
+    "t": 79,
+    "shield": 0,
+    "hp": 8
+   },
+   {
+    "t": 79,
+    "shield": 0,
+    "hp": 5
+   },
+   {
+    "t": 80,
+    "shield": 0,
+    "hp": 0
+   }
+  ]
+ },
+ "retry": {
+  "mode": "playing",
+  "wave": 1,
+  "score": 0,
+  "hp": 100
+ },
+ "afterReload": {
+  "storage": {
+   "opus-5-6:highscores": "[{\"score\":3150,\"wave\":3,\"diff\":\"normal\"}]",
+   "opus-5-6:settings": "{\"muted\":false,\"bgm\":true,\"volume\":0.8,\"shake\":true,\"diff\":\"normal\",\"hints\":{\"aim\":1,\"cam\":1,\"missile\":1}}"
+  },
+  "title": [
+   "0 最高記録 3,150 0連続×1 第一波 残敵 1 障壁",
+   "る 操作と敵の図鑑 一 第三波 3,150 標準 比較トップへ戻る"
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "dir": "sonnet-5-6",
+ "idle": {
+  "overAt": 74,
+  "score": 5625,
+  "wave": 3,
+  "screen": "スコア 5,625 ハイスコア 5,625 ウェーブ 3 残り敵 1 シールド 0 / 60 惑星HP 0 / 100 砲身の熱 0% 衝撃波 発射可能（E） 全天レーダー（内円=手前／外周=裏側） 音: ON シールド消失 被弾すると惑星HPが減ります 高速冷却 を獲得 ゲームオーバー ハイスコア更新！ スコア 5,625 到達ウェーブ 3 撃破数 34 最大コンボ 24 ハイスコア 5,625 リトライ（R / Enter） タイトルへ戻る",
+  "shot": "sonnet-5-6-over.jpg",
+  "storage": {
+   "sonnet-5-6:best-wave": "3",
+   "sonnet-5-6:highscore": "5625"
+  },
+  "trace": [
+   {
+    "t": 0,
+    "shield": 60,
+    "hp": 100
+   },
+   {
+    "t": 34,
+    "shield": 46,
+    "hp": 100
+   },
+   {
+    "t": 38,
+    "shield": 32,
+    "hp": 100
+   },
+   {
+    "t": 42,
+    "shield": 23,
+    "hp": 100
+   },
+   {
+    "t": 43,
+    "shield": 9,
+    "hp": 100
+   },
+   {
+    "t": 43,
+    "shield": 0,
+    "hp": 95
+   },
+   {
+    "t": 70,
+    "shield": 0,
+    "hp": 47
+   },
+   {
+    "t": 70,
+    "shield": 0,
+    "hp": 38
+   },
+   {
+    "t": 72,
+    "shield": 0,
+    "hp": 24
+   },
+   {
+    "t": 73,
+    "shield": 0,
+    "hp": 10
+   },
+   {
+    "t": 73,
+    "shield": 0,
+    "hp": 0
+   }
+  ]
+ },
+ "retry": {
+  "mode": "playing",
+  "wave": 0,
+  "score": 0,
+  "hp": 100
+ },
+ "afterReload": {
+  "storage": {
+   "sonnet-5-6:best-wave": "3",
+   "sonnet-5-6:highscore": "5625"
+  },
+  "title": [
+   "ブごとに母艦が現れる。 ハイスコア 5,625（最高到達ウェーブ 3） 防衛開始（"
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

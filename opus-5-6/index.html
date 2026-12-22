@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080f">
+<title>暁の環 — 3D軌道防衛シミュレーション</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+<canvas id="view" aria-label="惑星と防衛衛星の3D表示"></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas>
+
+<div id="hud">
+  <div class="hud-tl">
+    <div class="score num" id="score">0</div>
+    <div class="best">最高記録 <span class="num" id="best">0</span></div>
+    <div class="combo" id="combo"><span class="num" id="comboN">0</span>連続<b class="num" id="comboX">×1</b><i><u id="comboBar"></u></i></div>
+  </div>
+  <div class="boss" id="boss"><div class="boss-name" id="bossName"></div><div class="bar"><u id="bossBar"></u></div><div class="boss-note" id="bossNote"></div></div>
+  <div class="hud-tr">
+    <div class="wave"><span id="wave">第一波</span><small>残敵 <span class="num" id="left">0</span></small></div>
+    <div class="sys">
+      <button id="btnMute" type="button" aria-label="消音を切り替える" title="消音（M）"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5c2 2 2 5 0 7M18.500 6c3.500 3.500 3.500 8.500 0 12"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button id="btnPause" type="button" aria-label="一時停止" title="一時停止（P）"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+  </div>
+  <div class="hud-bl">
+    <div class="gauge" id="gShield"><label>障壁</label><div class="bar"><u></u></div><span class="num"></span></div>
+    <div class="gauge" id="gHp"><label>地表</label><div class="bar"><u></u></div><span class="num"></span></div>
+    <div class="sats" id="sats" title="防衛衛星の稼働状況"></div>
+  </div>
+  <div class="hud-br">
+    <div class="gauge" id="gHeat"><label>発熱</label><div class="bar"><u></u></div><kbd>左クリック</kbd></div>
+    <div class="gauge" id="gMsl"><label>誘導弾</label><div class="bar"><u></u></div><kbd>Space</kbd></div>
+    <div class="gauge" id="gNova"><label>重力波</label><div class="bar"><u></u></div><kbd>E</kbd></div>
+  </div>
+  <div class="buffs" id="buffs"></div>
+  <div class="touch">
+    <button type="button" id="tFocus">索敵</button><button type="button" id="tNova">重力波</button><button type="button" id="tMsl">誘導弾</button>
+  </div>
+</div>
+
+<div id="banner" aria-live="polite"><b></b><span></span></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="hint"></div>
+
+<section id="title" class="screen">
+  <h1><span>暁</span><span>の</span><span>環</span></h1>
+  <div class="intro">
+    <p class="lead">3D軌道防衛シミュレーション</p>
+    <p>隕石は重力に引かれて落ちてくる。衛星は軌道を回り続け、惑星の陰にいる敵は撃てない。射線の通る衛星を束ねて、環の内側を守り抜け。</p>
+    <div class="seg" role="radiogroup" aria-label="難易度" id="diff"></div>
+    <div class="acts"><button type="button" class="main" id="btnStart">出撃する</button><button type="button" id="btnHelp">操作と敵の図鑑</button></div>
+    <ol class="ranks" id="ranks"></ol>
+    <p class="foot"><a href="../index.html">比較トップへ戻る</a></p>
+  </div>
+</section>
+
+<section id="help" class="screen panel" hidden>
+  <div class="sheet">
+    <h2>操作</h2>
+    <dl class="keys">
+      <div><dt>照準と主砲</dt><dd>マウス移動で照準、<kbd>左ボタン</kbd>長押しで連射。敵の近くを狙うと自動で捕捉し、偏差をつけて撃つ</dd></div>
+      <div><dt>カメラ回転</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> か矢印キー、または<kbd>右ドラッグ</kbd></dd></div>
+      <div><dt>ズーム</dt><dd><kbd>ホイール</kbd> か <kbd>Z</kbd><kbd>X</kbd></dd></div>
+      <div><dt>索敵</dt><dd><kbd>F</kbd> 最も危険な敵が見える位置へカメラを回す</dd></div>
+      <div><dt>誘導弾</dt><dd><kbd>Space</kbd> 惑星の裏へも回り込む一斉発射</dd></div>
+      <div><dt>重力波</dt><dd><kbd>E</kbd> 撃破で溜まる。全方位の敵を打ち払う</dd></div>
+      <div><dt>一時停止と消音</dt><dd><kbd>P</kbd> か <kbd>Esc</kbd>、<kbd>M</kbd></dd></div>
+      <div><dt>タッチ操作</dt><dd>1本指で照準と連射、2本指で回転とズーム</dd></div>
+    </dl>
+    <h2>敵</h2>
+    <dl class="foes">
+      <div><dt>隕石・巨岩</dt><dd>重力だけで落ちてくる。点線が落下予測。巨岩は砕くと三つに割れる</dd></div>
+      <div><dt>特攻機</dt><dd>編隊で螺旋を描きながら突入する</dd></div>
+      <div><dt>砲艦</dt><dd>周回軌道に居座り、惑星を砲撃し続ける</dd></div>
+      <div><dt>狩人</dt><dd>防衛衛星に取りつき、レーザーで停止させる</dd></div>
+      <div><dt>幻影機</dt><dd>空間を跳びながら近づく。消えている間は狙えない</dd></div>
+      <div><dt>母艦</dt><dd>5波ごとに出現。発生器を壊すと核が露出する。主砲の充填中に撃ち込めば照射を阻止できる</dd></div>
+    </dl>
+    <h2>補給</h2>
+    <p>撃破した敵が落とすポッドに照準を重ねると、衛星が回収します。連射、拡散、時滞、修復、障壁の5種類です。</p>
+    <div class="acts"><button type="button" class="main" id="btnHelpClose">閉じる</button></div>
+  </div>
+</section>
+
+<section id="upgrade" class="screen" hidden>
+  <h2>強化を一つ選ぶ</h2>
+  <div class="cards" id="cards"></div>
+  <p class="sub">数字キー <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> でも選べます</p>
+</section>
+
+<section id="pause" class="screen panel" hidden>
+  <div class="sheet narrow">
+    <h2>一時停止</h2>
+    <div class="opts">
+      <label>音量<input type="range" id="optVol" min="0" max="1" step="0.05"></label>
+      <label>消音<input type="checkbox" id="optMute"></label>
+      <label>音楽<input type="checkbox" id="optBgm"></label>
+      <label>画面の揺れ<input type="checkbox" id="optShake"></label>
+    </div>
+    <div class="acts col"><button type="button" class="main" id="btnResume">再開する</button><button type="button" id="btnRetry">最初からやり直す</button><button type="button" id="btnHelp2">操作と敵の図鑑</button><button type="button" id="btnQuit">タイトルへ戻る</button></div>
+  </div>
+</section>
+
+<section id="over" class="screen" hidden>
+  <h2>環、墜つ</h2>
+  <p class="final"><span class="num" id="oScore">0</span><em id="oNew">最高記録を更新</em></p>
+  <dl class="stats" id="oStats"></dl>
+  <div class="acts"><button type="button" class="main" id="btnAgain">もう一度守る</button><button type="button" id="btnTitle">タイトルへ戻る</button></div>
+</section>
+
+<section id="fatal" class="screen panel" hidden><div class="sheet narrow"><h2>起動できません</h2><p id="fatalMsg"></p></div></section>
+<noscript>このゲームには JavaScript が必要です。</noscript>
+
+<script src="js/math.js"></script>
+<script src="js/defs.js"></script>
+<script src="js/meshes.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/game.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

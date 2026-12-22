@@ -1,0 +1,194 @@
+{
+ "dir": "opus-5-5",
+ "portrait": {
+  "titleLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "出撃する",
+     "w": 149,
+     "h": 51,
+     "inView": false,
+     "hit": false
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "swipesToStart": 1,
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 1,
+   "sounds": 26
+  },
+  "playLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "音: オン",
+     "w": 65,
+     "h": 32,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "ポーズ",
+     "w": 57,
+     "h": 32,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": [
+    "+100"
+   ]
+  },
+  "twoFingerDrag": {
+   "from": [
+    0.968,
+    0.32,
+    28
+   ],
+   "to": [
+    0.968,
+    0.32,
+    28
+   ]
+  },
+  "pinch": {
+   "from": [
+    0.968,
+    0.32,
+    28
+   ],
+   "to": [
+    0.968,
+    0.32,
+    28
+   ]
+  },
+  "rotates": false,
+  "zooms": false,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "mute": "ok",
+   "muteKeys": "{\"opus-5-5:muted\":\"true\"}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "landscape": {
+  "titleLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "出撃する",
+     "w": 149,
+     "h": 51,
+     "inView": false,
+     "hit": false
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "swipesToStart": 2,
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 5,
+   "sounds": 74
+  },
+  "playLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "音: オン",
+     "w": 80,
+     "h": 37,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "ポーズ",
+     "w": 70,
+     "h": 37,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "twoFingerDrag": {
+   "from": [
+    1.051,
+    0.32,
+    28
+   ],
+   "to": [
+    1.051,
+    0.32,
+    28
+   ]
+  },
+  "pinch": {
+   "from": [
+    1.051,
+    0.32,
+    28
+   ],
+   "to": [
+    1.051,
+    0.32,
+    28
+   ]
+  },
+  "rotates": false,
+  "zooms": false,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "mute": "ok",
+   "muteKeys": "{\"opus-5-5:muted\":\"true\"}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "controlPinchScale": 5
+}
