@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 軌道防衛ゲーム 5モデル比較</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #10151f; --line: #2c3547; --text: #e8ecf3; --muted: #a3aec0; --accent: #ffc46b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; line-height: 1.8; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { overflow: hidden; border-bottom: 1px solid var(--line); }
+  header .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 32px; }
+  h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 4.6vw, 2.7rem); line-height: 1.35; }
+  h1 span { display: inline-block; }
+  .intro { padding: 48px 0; }
+  .intro p { margin: 0; max-width: 34em; color: var(--muted); }
+  header svg { display: block; width: 300px; height: 260px; }
+  h2 { margin: 40px 0 4px; font-size: 1.25rem; }
+  .note { margin: 0 0 20px; color: var(--muted); font-size: .92rem; }
+  ul { list-style: none; margin: 0 0 64px; padding: 0; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto; align-items: center; gap: 16px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  h3 { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+  .name p { margin: 0; color: var(--muted); font-size: .88rem; }
+  dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px 20px; margin: 0; }
+  dt { color: var(--muted); font-size: .8rem; }
+  dd { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; overflow-wrap: anywhere; }
+  .open { padding: 10px 28px; border-radius: 6px; background: var(--accent); color: #1c1608; font-weight: 700; text-align: center; text-decoration: none; }
+  .open:hover { background: #ffd798; }
+  .open:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    header .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    header svg { display: none; }
+    .intro { padding: 36px 0; }
+    li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="intro">
+      <h1><span>3D 軌道防衛ゲーム</span> <span>5モデル比較</span></h1>
+      <p>同じ仕様書を5つのモデルに渡し、それぞれに作らせたゲームを遊び比べるページです。</p>
+    </div>
+    <svg viewBox="0 0 300 260" aria-hidden="true">
+      <g fill="none" stroke="#4a5872" transform="rotate(-18 150 130)">
+        <ellipse cx="150" cy="130" rx="92" ry="30"/><ellipse cx="150" cy="130" rx="138" ry="48"/>
+      </g>
+      <circle cx="150" cy="130" r="52" fill="#3c6e8f"/>
+      <path d="M150 78a52 52 0 0 1 0 104a70 70 0 0 0 0-104z" fill="#28506b"/>
+      <g fill="none" stroke="#a3aec0" stroke-width="1.5" transform="rotate(-18 150 130)">
+        <path d="M58 130a92 30 0 0 0 184 0M12 130a138 48 0 0 0 276 0"/>
+        <g fill="#ffc46b" stroke="none"><circle cx="85" cy="151" r="5"/><circle cx="196" cy="156" r="5"/><circle cx="12" cy="130" r="5"/><circle cx="150" cy="178" r="5"/><circle cx="270" cy="154" r="5"/></g>
+      </g>
+    </svg>
+  </div>
+</header>
+<main class="wrap">
+  <h2>モデル一覧</h2>
+  <p class="note">「開く」で各モデルの実装を新しいタブに表示します。まだ実装がないモデルは「準備中」と表示されます。</p>
+    <ul>
+      <li>
+        <div class="name"><h3>Claude Opus 5.6</h3><p>Claude Code</p></div>
+        <dl>
+          <div><dt>モデル ID</dt><dd>claude-opus-5-6</dd></div>
+          <div><dt>ディレクトリ</dt><dd>opus-5-6/</dd></div>
+        </dl>
+        <a class="open" href="opus-5-6/index.html" target="_blank" rel="noopener" aria-label="Claude Opus 5.6 の実装を開く（新しいタブ）">開く</a>
+      </li>
+      <li>
+        <div class="name"><h3>Claude Sonnet 5.6</h3><p>Claude Code</p></div>
+        <dl>
+          <div><dt>モデル ID</dt><dd>claude-sonnet-5-6</dd></div>
+          <div><dt>ディレクトリ</dt><dd>sonnet-5-6/</dd></div>
+        </dl>
+        <a class="open" href="sonnet-5-6/index.html" target="_blank" rel="noopener" aria-label="Claude Sonnet 5.6 の実装を開く（新しいタブ）">開く</a>
+      </li>
+      <li>
+        <div class="name"><h3>Claude Opus 5.5</h3><p>Claude Code</p></div>
+        <dl>
+          <div><dt>モデル ID</dt><dd>claude-opus-5-5</dd></div>
+          <div><dt>ディレクトリ</dt><dd>opus-5-5/</dd></div>
+        </dl>
+        <a class="open" href="opus-5-5/index.html" target="_blank" rel="noopener" aria-label="Claude Opus 5.5 の実装を開く（新しいタブ）">開く</a>
+      </li>
+      <li>
+        <div class="name"><h3>Claude Sonnet 5.5</h3><p>Claude Code</p></div>
+        <dl>
+          <div><dt>モデル ID</dt><dd>claude-sonnet-5-5</dd></div>
+          <div><dt>ディレクトリ</dt><dd>sonnet-5-5/</dd></div>
+        </dl>
+        <a class="open" href="sonnet-5-5/index.html" target="_blank" rel="noopener" aria-label="Claude Sonnet 5.5 の実装を開く（新しいタブ）">開く</a>
+      </li>
+      <li>
+        <div class="name"><h3>GPT-6.3 Astra</h3><p>Codex</p></div>
+        <dl>
+          <div><dt>モデル ID</dt><dd>gpt-6.3-astra</dd></div>
+          <div><dt>ディレクトリ</dt><dd>gpt-6-3-astra/</dd></div>
+        </dl>
+        <a class="open" href="gpt-6-3-astra/index.html" target="_blank" rel="noopener" aria-label="GPT-6.3 Astra の実装を開く（新しいタブ）">開く</a>
+      </li>
+    </ul>
+</main>
+</body>
+</html>

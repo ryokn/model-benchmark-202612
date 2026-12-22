@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>model-benchmark-202612 使い方・動作確認ガイド</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --text:#1f2330; --muted:#5d6475; --line:#e1e4ec; --accent:#3b6cf6; --ok:#1a7f4b; --ng:#b42318; --code:#0f172a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif; line-height:1.7; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; border-left: 4px solid var(--accent); padding-left: 10px; }
+  .lead, .note { color: var(--muted); font-size: .92rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 12px; margin: 18px 0; }
+  .cmd { margin: 12px 0 16px; }
+  .cmd-title { font-weight: 600; margin-bottom: 6px; }
+  .cmd-box { display:flex; align-items:stretch; gap:8px; }
+  pre { margin:0; background:var(--code); color:#e6edf7; padding:10px 12px; border-radius:8px; overflow-x:auto; font-size:.86rem; flex:1; white-space:pre-wrap; word-break:break-all; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  button { cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:8px; padding:6px 12px; font-size:.88rem; white-space:nowrap; }
+  .feedback { font-size:.82rem; color:var(--ok); margin-left:6px; visibility:hidden; }
+  .feedback.show { visibility:visible; }
+  @media (max-width: 640px) { .cmd-box { flex-direction:column; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>model-benchmark-202612 使い方・動作確認ガイド</h1>
+  <p class="lead">5モデルの実装を遊び比べる手順と、比較の基盤を確認する手順です。コマンドはリポジトリの直下で実行します。最終更新: 2026-12-22</p>
+
+  <section id="setup">
+    <h2>1. 開き方</h2>
+    <p class="note">依存関係のインストールは不要です。ブラウザだけで開けます。集計スクリプトを使う場合は Python 3 が必要です。</p>
+    <div class="cmd">
+      <div class="cmd-title">比較トップを開く（macOS）</div>
+      <div class="cmd-box">
+        <pre><code>open index.html</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <p>このページから開く場合: <a href="../index.html">比較トップ</a></p>
+  </section>
+
+  <section id="check">
+    <h2>2. 画面の確認</h2>
+    <ol>
+      <li>比較トップに、5つのモデル名とモデル ID が表示される。</li>
+      <li>5つの「開く」が、それぞれのモデルのページを新しいタブで開く。</li>
+      <li>実装がまだないモデルでは「この実装は準備中です。」と表示される。</li>
+      <li>ウィンドウの幅を狭くしても、文字やボタンがはみ出さない。</li>
+      <li>開発者ツールのコンソールにエラーが出ない。</li>
+    </ol>
+  </section>
+
+  <section id="tests">
+    <h2>3. ファイルの確認</h2>
+    <p class="note">自動テストはありません。次のコマンドで必要なファイルがそろっているか確認します。</p>
+    <div class="cmd">
+      <div class="cmd-title">5つのディレクトリに必要なファイルがあるか</div>
+      <div class="cmd-box">
+        <pre><code>for d in opus-5-6 sonnet-5-6 opus-5-5 sonnet-5-5 gpt-6-3-astra; do for f in index.html README.md RUN.md; do test -f &quot;$d/$f&quot; &amp;&amp; echo &quot;OK $d/$f&quot; || echo &quot;なし $d/$f&quot;; done; done</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="commands">
+    <h2>4. 代表コマンド</h2>
+    <div class="cmd">
+      <div class="cmd-title">使えるモデル ID を確認（Claude Code）</div>
+      <div class="cmd-box">
+        <pre><code>orca agent models --agent claude --json</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <div class="cmd">
+      <div class="cmd-title">使えるモデル ID を確認（Codex）</div>
+      <div class="cmd-box">
+        <pre><code>orca agent models --agent codex --json</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <div class="cmd">
+      <div class="cmd-title">この worktree のトークン使用量を集計</div>
+      <div class="cmd-box">
+        <pre><code>python3 benchmark/usage.py &quot;$PWD&quot;</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <p class="note">集計には、この worktree で動かした Claude Code または Codex のセッション記録が必要です。モデルの起動・計測・統合の手順は <code>benchmark/README.md</code> にあります。</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- コピーボタン ----
+  function showFeedback(btn, text) {
+    var fb = btn.parentNode.querySelector(".feedback");
+    if (!fb) return;
+    fb.textContent = text;
+    fb.classList.add("show");
+    setTimeout(function () { fb.classList.remove("show"); }, 1600);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.parentNode.querySelector("code");
+      var text = code ? code.textContent : "";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          function () { showFeedback(btn, "コピーしました"); },
+          function () { showFeedback(btn, fallbackCopy(text) ? "コピーしました" : "コピーできませんでした"); }
+        );
+      } else {
+        showFeedback(btn, fallbackCopy(text) ? "コピーしました" : "コピーできませんでした");
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
