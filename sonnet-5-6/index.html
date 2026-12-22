@@ -2,20 +2,115 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Sonnet 5.6（準備中）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>蒼環防衛戦 — 3D軌道防衛（Claude Sonnet 5.6）</title>
 <link rel="icon" href="data:,">
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: sans-serif; line-height: 1.8; color: #e8ecf3; background: #10151f; }
-  main { padding: 24px; }
-  a { color: #ffc46b; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>Claude Sonnet 5.6</h1>
-  <p>この実装は準備中です。</p>
-  <p><a href="../index.html">比較トップへ戻る</a></p>
-</main>
+<canvas id="gl" aria-label="惑星と軌道の3D表示"></canvas>
+<canvas id="hud" aria-label="照準と標的の表示"></canvas>
+<div id="vignette"></div>
+
+<div id="ui" hidden>
+  <div class="panel" id="stats">
+    <div class="label">スコア</div><div id="score" class="big">0</div>
+    <div class="row"><span class="label">ハイスコア</span><span id="best">0</span></div>
+    <div class="row"><span class="label">ウェーブ</span><span id="wave">1</span></div>
+    <div class="row"><span class="label">残り敵</span><span id="remain">0</span></div>
+  </div>
+
+  <div id="top">
+    <div id="combo" hidden></div>
+    <div id="bossBox" hidden>
+      <div id="bossName">母艦ヴォイドキャリア</div>
+      <div class="bar boss"><i id="bossBar"></i></div>
+      <div id="bossState"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="vitals">
+    <div class="row"><span class="label">シールド</span><span id="shieldText"></span></div>
+    <div class="bar shield"><i id="shieldBar"></i></div>
+    <div class="row"><span class="label">惑星HP</span><span id="hpText"></span></div>
+    <div class="bar hp"><i id="hpBar"></i></div>
+    <div class="row"><span class="label">砲身の熱</span><span id="heatText"></span></div>
+    <div class="bar heat"><i id="heatBar"></i></div>
+  </div>
+
+  <div id="bottom">
+    <div id="powers"></div>
+    <button type="button" id="novaBtn" title="衝撃波（E）"><i id="novaFill"></i><span id="novaText">衝撃波</span></button>
+  </div>
+
+  <div id="radarBox">
+    <canvas id="radar" width="300" height="300" aria-label="全天レーダー"></canvas>
+    <div class="label">全天レーダー（内円=手前／外周=裏側）</div>
+  </div>
+</div>
+
+<!-- ミュートはタイトルやポーズ中も押せるよう #ui の外に置く -->
+<div id="tools">
+  <button type="button" id="muteBtn" title="ミュート切替（M）">音: ON</button>
+  <button type="button" id="pauseBtn" title="ポーズ（P / Esc）">ポーズ</button>
+</div>
+
+<div id="banner" aria-live="polite"></div>
+<div id="toast" aria-live="polite"></div>
+
+<div class="overlay" id="title">
+  <div class="card">
+    <h1>蒼環防衛戦</h1>
+    <p class="sub">惑星アオイを周回軌道から守り抜け。7基の軌道タレットが、あなたの照準に合わせて迎撃する。</p>
+    <dl>
+      <dt>照準</dt><dd>マウス移動（敵の近くで自動ロック）</dd>
+      <dt>射撃</dt><dd>左ボタン長押し／スペース</dd>
+      <dt>視点回転</dt><dd>右ドラッグ／W A S D／矢印キー</dd>
+      <dt>ズーム</dt><dd>ホイール／Z X</dd>
+      <dt>脅威へ向く</dt><dd>F（惑星に最も近い敵を正面に）</dd>
+      <dt>衝撃波</dt><dd>E（撃破でゲージが溜まる）</dd>
+      <dt>ポーズ／音</dt><dd>P・Esc ／ M</dd>
+      <dt>タッチ</dt><dd>1本指で照準と射撃、2本指で回転とズーム</dd>
+    </dl>
+    <p class="hint">光る結晶は撃つと強化が手に入る。砲撃艦の弾は撃ち落とせる。5ウェーブごとに母艦が現れる。</p>
+    <p class="record">ハイスコア <b id="titleBest">0</b><span id="titleWave"></span></p>
+    <button type="button" class="primary" id="startBtn">防衛開始（Enter）</button>
+  </div>
+</div>
+
+<div class="overlay" id="pause" hidden>
+  <div class="card small">
+    <h2>ポーズ中</h2>
+    <button type="button" class="primary" id="resumeBtn">再開（P）</button>
+    <button type="button" id="restartBtn">最初からやり直す</button>
+    <button type="button" id="quitBtn">タイトルへ戻る</button>
+  </div>
+</div>
+
+<div class="overlay" id="over" hidden>
+  <div class="card small">
+    <h2>ゲームオーバー</h2>
+    <p id="newRecord" hidden>ハイスコア更新！</p>
+    <dl>
+      <dt>スコア</dt><dd id="overScore"></dd>
+      <dt>到達ウェーブ</dt><dd id="overWave"></dd>
+      <dt>撃破数</dt><dd id="overKills"></dd>
+      <dt>最大コンボ</dt><dd id="overCombo"></dd>
+      <dt>ハイスコア</dt><dd id="overBest"></dd>
+    </dl>
+    <button type="button" class="primary" id="retryBtn">リトライ（R / Enter）</button>
+    <button type="button" id="homeBtn">タイトルへ戻る</button>
+  </div>
+</div>
+
+<div class="overlay" id="fatal" hidden>
+  <div class="card small"><h2>起動できません</h2><p id="fatalText"></p></div>
+</div>
+
+<script src="js/math.js"></script>
+<script src="js/game.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
