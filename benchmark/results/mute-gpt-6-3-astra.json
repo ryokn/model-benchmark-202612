@@ -1,0 +1,35 @@
+{
+ "dir": "gpt-6-3-astra",
+ "on": {
+  "state": "running",
+  "advanced": 1.5,
+  "starts": 9,
+  "peak": [
+   0.06277570128440857,
+   0.04840556159615517
+  ]
+ },
+ "muted": {
+  "state": "suspended",
+  "advanced": 0,
+  "starts": 0,
+  "peak": [
+   0.03624960035085678,
+   0.03624960035085678
+  ]
+ },
+ "unmuted": {
+  "state": "running",
+  "advanced": 1.5,
+  "starts": 9,
+  "peak": [
+   0,
+   0.06281682103872299
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

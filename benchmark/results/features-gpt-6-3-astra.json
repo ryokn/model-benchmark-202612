@@ -1,0 +1,119 @@
+{
+ "dir": "gpt-6-3-astra",
+ "title": {
+  "shot": "gpt-6-3-astra-title.jpg",
+  "text": "ASTRA\n音声 ON\n軌道防衛シミュレーション\n防衛開始\n遊び方\nハイスコア\n000000",
+  "lang": "ja"
+ },
+ "started": "playing",
+ "camera": {
+  "before": [
+   0,
+   0,
+   1
+  ],
+  "afterRightDrag": [
+   1.4399999999999997,
+   0.5399999999999999,
+   1
+  ],
+  "afterWheel": [
+   1.4399999999999997,
+   0.5399999999999999,
+   1.161834242728283
+  ],
+  "rotates": true,
+  "zooms": true
+ },
+ "audio": {
+  "state": "running",
+  "startsIn1500ms": 9,
+  "peakOn": 0.0629,
+  "peakMuted": 0.0628,
+  "peakUnmuted": 0.1144
+ },
+ "pause": {
+  "mode": "paused",
+  "frozen": true,
+  "shot": "gpt-6-3-astra-pause.jpg",
+  "resumed": "playing"
+ },
+ "fps": 60,
+ "resize": [
+  {
+   "size": [
+    800,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "space",
+     800,
+     900,
+     1600,
+     1800
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "space",
+     1920,
+     1080,
+     3840,
+     2160
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    480,
+    800
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "space",
+     480,
+     800,
+     960,
+     1600
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "space",
+     1440,
+     900,
+     2880,
+     1800
+    ]
+   ],
+   "outside": []
+  }
+ ],
+ "mode": "playing",
+ "storageKeys": [],
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

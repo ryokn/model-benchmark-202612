@@ -1,0 +1,79 @@
+{
+ "dir": "gpt-6-3-astra",
+ "idle": {
+  "overAt": 54,
+  "score": 3008,
+  "wave": 3,
+  "screen": "音声 ON 第 3 波 防衛失敗 スコア 003008 撃破数 15 / ハイスコア 003008 ハイスコア更新！ リトライ タイトルへ戻る",
+  "shot": "gpt-6-3-astra-over.jpg",
+  "storage": {
+   "gpt-6-3-astra:best": "3008"
+  },
+  "trace": [
+   {
+    "t": 0,
+    "shield": 100,
+    "hp": 100
+   },
+   {
+    "t": 33,
+    "shield": 71,
+    "hp": 100
+   },
+   {
+    "t": 36,
+    "shield": 72,
+    "hp": 100
+   },
+   {
+    "t": 45,
+    "shield": 36,
+    "hp": 100
+   },
+   {
+    "t": 49,
+    "shield": 7,
+    "hp": 100
+   },
+   {
+    "t": 49,
+    "shield": 0,
+    "hp": 71
+   },
+   {
+    "t": 50,
+    "shield": 0,
+    "hp": 47
+   },
+   {
+    "t": 53,
+    "shield": 0,
+    "hp": 18
+   },
+   {
+    "t": 53,
+    "shield": 0,
+    "hp": 0
+   }
+  ]
+ },
+ "retry": {
+  "mode": "playing",
+  "wave": 1,
+  "score": 0,
+  "hp": 100
+ },
+ "afterReload": {
+  "storage": {
+   "gpt-6-3-astra:best": "3008"
+  },
+  "title": [
+   "ョン 防衛開始 遊び方 ハイスコア 003008"
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

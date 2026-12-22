@@ -1,0 +1,157 @@
+{
+ "dir": "opus-5-6",
+ "title": {
+  "shot": "opus-5-6-title.jpg",
+  "text": "0\n最高記録 0\n0連続×1\n第一波\n残敵 2\n障壁\n60\n地表\n100\n発熱\n左クリック\n誘導弾\nSpace\n重力波\nE\n暁\nの\n環\n\n3D軌道防衛シミュレー",
+  "lang": "ja"
+ },
+ "started": "playing",
+ "camera": {
+  "before": [
+   -3.9196362968576457,
+   0.24,
+   46
+  ],
+  "afterRightDrag": [
+   -4.8796362968576465,
+   0.6,
+   46
+  ],
+  "afterWheel": [
+   -4.8796362968576465,
+   0.6,
+   37.96411595061739
+  ],
+  "rotates": true,
+  "zooms": true
+ },
+ "audio": {
+  "state": "running",
+  "startsIn1500ms": 17,
+  "peakOn": 0.1136,
+  "peakMuted": 0,
+  "peakUnmuted": 0.1029
+ },
+ "pause": {
+  "mode": "paused",
+  "frozen": true,
+  "shot": "opus-5-6-pause.jpg",
+  "resumed": "playing"
+ },
+ "fps": 60,
+ "resize": [
+  {
+   "size": [
+    800,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "view",
+     800,
+     900,
+     1600,
+     1800
+    ],
+    [
+     "overlay",
+     800,
+     900,
+     1600,
+     1800
+    ]
+   ],
+   "outside": [
+    "第二波"
+   ]
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "view",
+     1920,
+     1080,
+     2733,
+     1537
+    ],
+    [
+     "overlay",
+     1920,
+     1080,
+     3840,
+     2160
+    ]
+   ],
+   "outside": [
+    "第二波"
+   ]
+  },
+  {
+   "size": [
+    480,
+    800
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "view",
+     480,
+     800,
+     960,
+     1600
+    ],
+    [
+     "overlay",
+     480,
+     800,
+     960,
+     1600
+    ]
+   ],
+   "outside": [
+    "第二波"
+   ]
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "view",
+     1440,
+     900,
+     2592,
+     1620
+    ],
+    [
+     "overlay",
+     1440,
+     900,
+     2880,
+     1800
+    ]
+   ],
+   "outside": [
+    "第二波"
+   ]
+  }
+ ],
+ "mode": "playing",
+ "storageKeys": [
+  "opus-5-6:settings"
+ ],
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

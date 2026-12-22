@@ -28,11 +28,11 @@
 <body>
 <main>
   <h1>model-benchmark-202612 使い方・動作確認ガイド</h1>
-  <p class="lead">5モデルの実装を遊び比べる手順と、比較の基盤を確認する手順です。コマンドはリポジトリの直下で実行します。最終更新: 2026-12-22</p>
+  <p class="lead">5モデルの実装を遊び比べる手順と、検証を再実行する手順です。コマンドはリポジトリの直下で実行します。最終更新: 2026-12-22</p>
 
   <section id="setup">
     <h2>1. 開き方</h2>
-    <p class="note">依存関係のインストールは不要です。ブラウザだけで開けます。集計スクリプトを使う場合は Python 3 が必要です。</p>
+    <p class="note">依存関係のインストールは不要です。ブラウザだけで開けます。検証スクリプトには Chrome と Node.js 22 以降、集計スクリプトには Python 3 が必要です。</p>
     <div class="cmd">
       <div class="cmd-title">比較トップを開く（macOS）</div>
       <div class="cmd-box">
@@ -41,22 +41,69 @@
       </div>
     </div>
     <p>このページから開く場合: <a href="../index.html">比較トップ</a></p>
+    <p>スマホで開く場合: <a href="https://ryokn.github.io/model-benchmark-202612/">公開ページ</a>（main に取り込んだあとに配信されます）</p>
   </section>
 
   <section id="check">
     <h2>2. 画面の確認</h2>
     <ol>
-      <li>比較トップに、5つのモデル名とモデル ID が表示される。</li>
-      <li>5つの「開く」が、それぞれのモデルのページを新しいタブで開く。</li>
-      <li>実装がまだないモデルでは「この実装は準備中です。」と表示される。</li>
+      <li>比較トップに、5つのモデル名、プレイ画面、所要時間が表示される。</li>
+      <li>5つの「遊ぶ」が、それぞれのモデルのページを新しいタブで開く。</li>
+      <li>各ゲームで開始ボタンを押すと、敵が現れて音が鳴る。左クリックの長押しで撃てる。</li>
+      <li>右ドラッグで視点が回り、ホイールで拡大・縮小する。</li>
+      <li>P キーで一時停止、M キーで消音できる。</li>
+      <li>ゲームオーバー後にリトライでき、再読み込みしてもハイスコアが残る。</li>
       <li>ウィンドウの幅を狭くしても、文字やボタンがはみ出さない。</li>
-      <li>開発者ツールのコンソールにエラーが出ない。</li>
+      <li>開発者ツールのコンソールにエラーが出ない。公開ページの GPT-6.3 Astra だけは、<code>favicon.ico</code> の 404 が1件出る（既知）。</li>
+    </ol>
+    <h2>スマホの確認</h2>
+    <ol>
+      <li>最初のタップのあとに音が鳴る。</li>
+      <li>敵を長押しすると撃てる。ページがスクロールしたり拡大したりしない。</li>
+      <li>2本指で視点の回転と拡大ができる。Claude Opus 5.5 と Claude Sonnet 5.5 は対応していない（既知）。</li>
+      <li>画面のボタンでミュートとポーズができる。</li>
     </ol>
   </section>
 
   <section id="tests">
-    <h2>3. ファイルの確認</h2>
-    <p class="note">自動テストはありません。次のコマンドで必要なファイルがそろっているか確認します。</p>
+    <h2>3. 検証の再実行</h2>
+    <p class="note">実行すると <code>benchmark/results/</code> と <code>benchmark/screenshots/</code> の同名ファイルを上書きします。</p>
+    <div class="cmd">
+      <div class="cmd-title">比較トップと5つのリンクを検証（約45秒）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/top.mjs</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <div class="cmd">
+      <div class="cmd-title">公開ページも合わせて検証（main に取り込んだあと）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/top.mjs https://ryokn.github.io/model-benchmark-202612/</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <div class="cmd">
+      <div class="cmd-title">1つのゲームの機能を検証（約1分）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/features.mjs opus-5-6</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <div class="cmd">
+      <div class="cmd-title">1つのゲームのスマホ操作を検証（1〜2分）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/mobile.mjs opus-5-6</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <div class="cmd">
+      <div class="cmd-title">自動操縦でボス撃破まで進める（1分半〜3分）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/play.mjs opus-5-6 bot</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <p class="note">ディレクトリ名を <code>sonnet-5-6</code>、<code>opus-5-5</code>、<code>sonnet-5-5</code>、<code>gpt-6-3-astra</code> に変えると、ほかのモデルを検証できます。</p>
     <div class="cmd">
       <div class="cmd-title">5つのディレクトリに必要なファイルがあるか</div>
       <div class="cmd-box">
@@ -89,7 +136,7 @@
         <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
       </div>
     </div>
-    <p class="note">集計には、この worktree で動かした Claude Code または Codex のセッション記録が必要です。モデルの起動・計測・統合の手順は <code>benchmark/README.md</code> にあります。</p>
+    <p class="note">集計には、この worktree で動かした Claude Code または Codex のセッション記録が必要です。モデルの起動・計測・統合・検証の手順は <code>benchmark/README.md</code>、結果は <code>benchmark/REPORT.md</code> にあります。</p>
   </section>
 </main>
 

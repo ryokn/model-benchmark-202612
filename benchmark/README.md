@@ -97,4 +97,38 @@ git merge --no-ff "$BRANCH"
 git checkout "$BRANCH" -- "$DIR"
 ```
 
-実装の不具合は統合時に直しません。そのまま検証（RYO-87）で記録します。比較トップは各ディレクトリの `index.html` を開くため、統合するだけで遊べるようになります。
+実装の不具合は統合時に直しません。そのまま検証で記録します。比較トップは各ディレクトリの `index.html` を開くため、統合するだけで遊べるようになります。
+
+## 4. 検証
+
+結果は [REPORT.md](REPORT.md) にまとめます。スクリプトは Chrome と Node.js 22 以降があれば動き、`results/` と `screenshots/` の同名ファイルを上書きします。Chrome の場所が違う場合は環境変数 `CHROME` で指定します。
+
+| コマンド | 調べること | 目安 |
+| --- | --- | --- |
+| `node benchmark/verify/top.mjs` | 比較トップの表示、スマホ幅、5つのリンク | 45秒 |
+| `node benchmark/verify/features.mjs <dir>` | カメラ、音、ポーズ、リサイズ、fps | 1分 |
+| `node benchmark/verify/mute.mjs <dir>` | ミュート中に音声処理が止まるか | 10秒 |
+| `node benchmark/verify/mobile.mjs <dir>` | スマホ相当の表示とタッチ操作 | 1〜2分 |
+| `node benchmark/verify/play.mjs <dir> bot` | 自動操縦でボス撃破まで | 1分半〜3分 |
+| `node benchmark/verify/play.mjs <dir> idle` | ゲームオーバー、保存、リトライ | 1〜2分 |
+| `node benchmark/verify/webkit.mjs` | WebKit とサブパス配信（Playwright が必要） | 2分 |
+
+`features.mjs` は fps を測るため、ほかの検証と同時に動かさないでください。
+
+`mute.mjs` は、`features.mjs` でミュート中の振幅が0にならなかった GPT-6.3 Astra だけに使いました。音声処理ごと停止する方式で、停止前の波形が残っていただけでした。
+
+WebKit の検証では、Playwright をリポジトリの外に入れて場所を渡します。
+
+```sh
+PLAYWRIGHT=file:///<導入先>/node_modules/playwright/index.mjs node benchmark/verify/webkit.mjs
+```
+
+## 5. 公開
+
+main に push すると `.github/workflows/deploy-pages.yml` が GitHub Pages に配信します。配信が終わったら、公開 URL でも比較トップを検証します。
+
+```sh
+node benchmark/verify/top.mjs https://ryokn.github.io/model-benchmark-202612/
+```
+
+ページ内のリンクと画像は必ず相対パスで書きます。`/` で始めると、サブパス配信で切れます。

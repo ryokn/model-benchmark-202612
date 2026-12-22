@@ -1,0 +1,277 @@
+{
+ "dir": "sonnet-5-5",
+ "bot": {
+  "seconds": 148,
+  "fps": 53,
+  "end": {
+   "mode": "playing",
+   "wave": 5,
+   "score": 43425,
+   "hp": 97,
+   "kills": 87
+  },
+  "maxCombo": 20,
+  "enemyTypes": [
+   "meteor",
+   "diver",
+   "orbiter",
+   "sniper",
+   "boss"
+  ],
+  "powers": [
+   "helper",
+   "spread",
+   "pierce",
+   "rapid"
+  ],
+  "bossAppearedAt": 118,
+  "bossClearedAt": 143,
+  "trace": [
+   {
+    "t": 0,
+    "wave": 0,
+    "hp": 100,
+    "shield": 100,
+    "score": 0,
+    "combo": 0
+   },
+   {
+    "t": 5,
+    "wave": 1,
+    "hp": 100,
+    "shield": 100,
+    "score": 0,
+    "combo": 0
+   },
+   {
+    "t": 10,
+    "wave": 1,
+    "hp": 100,
+    "shield": 100,
+    "score": 300,
+    "combo": 3
+   },
+   {
+    "t": 15,
+    "wave": 1,
+    "hp": 100,
+    "shield": 100,
+    "score": 1160,
+    "combo": 8
+   },
+   {
+    "t": 20,
+    "wave": 1,
+    "hp": 100,
+    "shield": 100,
+    "score": 1910,
+    "combo": 12
+   },
+   {
+    "t": 25,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 3410,
+    "combo": 0
+   },
+   {
+    "t": 30,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 3810,
+    "combo": 2
+   },
+   {
+    "t": 35,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 3810,
+    "combo": 0
+   },
+   {
+    "t": 40,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 5120,
+    "combo": 7
+   },
+   {
+    "t": 45,
+    "wave": 2,
+    "hp": 100,
+    "shield": 88,
+    "score": 6920,
+    "combo": 11
+   },
+   {
+    "t": 50,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 9690,
+    "combo": 0
+   },
+   {
+    "t": 55,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 10240,
+    "combo": 2
+   },
+   {
+    "t": 60,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 11590,
+    "combo": 6
+   },
+   {
+    "t": 65,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 12680,
+    "combo": 11
+   },
+   {
+    "t": 70,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 15100,
+    "combo": 18
+   },
+   {
+    "t": 75,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 16150,
+    "combo": 20
+   },
+   {
+    "t": 80,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 18610,
+    "combo": 4
+   },
+   {
+    "t": 86,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 18610,
+    "combo": 0
+   },
+   {
+    "t": 91,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 19610,
+    "combo": 2
+   },
+   {
+    "t": 95,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 20160,
+    "combo": 4
+   },
+   {
+    "t": 100,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 21435,
+    "combo": 7
+   },
+   {
+    "t": 105,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 23660,
+    "combo": 11
+   },
+   {
+    "t": 110,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 25785,
+    "combo": 15
+   },
+   {
+    "t": 115,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 30110,
+    "combo": 17
+   },
+   {
+    "t": 120,
+    "wave": 5,
+    "hp": 100,
+    "shield": 100,
+    "score": 30110,
+    "combo": 0
+   },
+   {
+    "t": 125,
+    "wave": 5,
+    "hp": 100,
+    "shield": 100,
+    "score": 30560,
+    "combo": 1
+   },
+   {
+    "t": 130,
+    "wave": 5,
+    "hp": 100,
+    "shield": 94,
+    "score": 31190,
+    "combo": 1
+   },
+   {
+    "t": 135,
+    "wave": 5,
+    "hp": 100,
+    "shield": 100,
+    "score": 34020,
+    "combo": 7
+   },
+   {
+    "t": 140,
+    "wave": 5,
+    "hp": 100,
+    "shield": 40,
+    "score": 34550,
+    "combo": 2
+   },
+   {
+    "t": 145,
+    "wave": 5,
+    "hp": 89,
+    "shield": 0,
+    "score": 40460,
+    "combo": 2
+   }
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "results": {
+  "opus-5-6": {
+   "portrait": {
+    "url": "http://127.0.0.1/model-benchmark-202612/opus-5-6/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 59,
+    "kills": 6,
+    "sounds": 142,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   },
+   "landscape": {
+    "url": "http://127.0.0.1/model-benchmark-202612/opus-5-6/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 59,
+    "kills": 5,
+    "sounds": 127,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   }
+  },
+  "sonnet-5-6": {
+   "portrait": {
+    "url": "http://127.0.0.1/model-benchmark-202612/sonnet-5-6/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 59,
+    "kills": 16,
+    "sounds": 84,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   },
+   "landscape": {
+    "url": "http://127.0.0.1/model-benchmark-202612/sonnet-5-6/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 60,
+    "kills": 18,
+    "sounds": 121,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   }
+  },
+  "opus-5-5": {
+   "portrait": {
+    "url": "http://127.0.0.1/model-benchmark-202612/opus-5-5/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 60,
+    "kills": 4,
+    "sounds": 44,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   },
+   "landscape": {
+    "url": "http://127.0.0.1/model-benchmark-202612/opus-5-5/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 59,
+    "kills": 5,
+    "sounds": 86,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   }
+  },
+  "sonnet-5-5": {
+   "portrait": {
+    "url": "http://127.0.0.1/model-benchmark-202612/sonnet-5-5/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 59,
+    "kills": 12,
+    "sounds": 117,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   },
+   "landscape": {
+    "url": "http://127.0.0.1/model-benchmark-202612/sonnet-5-5/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 60,
+    "kills": 6,
+    "sounds": 95,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   }
+  },
+  "gpt-6-3-astra": {
+   "portrait": {
+    "url": "http://127.0.0.1/model-benchmark-202612/gpt-6-3-astra/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 60,
+    "kills": 8,
+    "sounds": 40,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   },
+   "landscape": {
+    "url": "http://127.0.0.1/model-benchmark-202612/gpt-6-3-astra/index.html",
+    "mode": "playing",
+    "audio": "running",
+    "fps": 59,
+    "kills": 8,
+    "sounds": 41,
+    "view": [
+     1,
+     0,
+     0
+    ],
+    "errors": []
+   }
+  }
+ },
+ "version": "27.2",
+ "missing": []
+}

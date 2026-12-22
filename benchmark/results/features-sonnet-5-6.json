@@ -1,0 +1,151 @@
+{
+ "dir": "sonnet-5-6",
+ "title": {
+  "shot": "sonnet-5-6-title.jpg",
+  "text": "音: ON\n蒼環防衛戦\n\n惑星アオイを周回軌道から守り抜け。7基の軌道タレットが、あなたの照準に合わせて迎撃する。\n\n照準\nマウス移動（敵の近くで自動ロック）\n",
+  "lang": "ja"
+ },
+ "started": "playing",
+ "camera": {
+  "before": [
+   1.4187327366117843,
+   0.3937220941059442,
+   55
+  ],
+  "afterRightDrag": [
+   0.45873273661178404,
+   0.7537220941059444,
+   55
+  ],
+  "afterWheel": [
+   0.45873273661178404,
+   0.7537220941059444,
+   48.780624019443664
+  ],
+  "rotates": true,
+  "zooms": true
+ },
+ "audio": {
+  "state": "running",
+  "startsIn1500ms": 12,
+  "peakOn": 0.0524,
+  "peakMuted": 0,
+  "peakUnmuted": 0.36
+ },
+ "pause": {
+  "mode": "paused",
+  "frozen": true,
+  "shot": "sonnet-5-6-pause.jpg",
+  "resumed": "playing"
+ },
+ "fps": 60,
+ "resize": [
+  {
+   "size": [
+    800,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     800,
+     900,
+     1600,
+     1800
+    ],
+    [
+     "hud",
+     800,
+     900,
+     1600,
+     1800
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     1920,
+     1080,
+     3840,
+     2160
+    ],
+    [
+     "hud",
+     1920,
+     1080,
+     3840,
+     2160
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    480,
+    800
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     480,
+     800,
+     960,
+     1600
+    ],
+    [
+     "hud",
+     480,
+     800,
+     960,
+     1600
+    ]
+   ],
+   "outside": []
+  },
+  {
+   "size": [
+    1440,
+    900
+   ],
+   "canvasFits": true,
+   "canvas": [
+    [
+     "gl",
+     1440,
+     900,
+     2880,
+     1800
+    ],
+    [
+     "hud",
+     1440,
+     900,
+     2880,
+     1800
+    ]
+   ],
+   "outside": []
+  }
+ ],
+ "mode": "playing",
+ "storageKeys": [
+  "sonnet-5-6:muted",
+  "sonnet-5-6:best-wave",
+  "sonnet-5-6:highscore"
+ ],
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}

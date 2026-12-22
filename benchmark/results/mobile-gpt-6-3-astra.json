@@ -1,0 +1,234 @@
+{
+ "dir": "gpt-6-3-astra",
+ "portrait": {
+  "titleLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "音声 ON",
+     "w": 35,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "防衛開始",
+     "w": 182,
+     "h": 44,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "遊び方",
+     "w": 135,
+     "h": 44,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 8,
+   "sounds": 50
+  },
+  "playLayout": {
+   "scrollW": 390,
+   "scrollH": 664,
+   "buttons": [
+    {
+     "t": "音声 ON",
+     "w": 35,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "一時停止",
+     "w": 35,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "衝撃波 [Space]",
+     "w": 159,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "twoFingerDrag": {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    0.8,
+    0,
+    1
+   ]
+  },
+  "pinch": {
+   "from": [
+    0.8,
+    0,
+    1
+   ],
+   "to": [
+    0.8,
+    0,
+    1.6
+   ]
+  },
+  "rotates": true,
+  "zooms": true,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "special": "ok",
+   "mute": "ok",
+   "muteKeys": "{}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "landscape": {
+  "titleLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "音声 ON",
+     "w": 35,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "防衛開始",
+     "w": 174,
+     "h": 44,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "遊び方",
+     "w": 124,
+     "h": 44,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "startTap": "ok",
+  "mode": "playing",
+  "audioAfterFirstTap": "running",
+  "oneFinger": {
+   "kills": 7,
+   "sounds": 38
+  },
+  "playLayout": {
+   "scrollW": 750,
+   "scrollH": 342,
+   "buttons": [
+    {
+     "t": "音声 ON",
+     "w": 35,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "一時停止",
+     "w": 35,
+     "h": 34,
+     "inView": true,
+     "hit": true
+    },
+    {
+     "t": "衝撃波 [Space]",
+     "w": 159,
+     "h": 40,
+     "inView": true,
+     "hit": true
+    }
+   ],
+   "outsideX": []
+  },
+  "twoFingerDrag": {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    0.8,
+    0,
+    1
+   ]
+  },
+  "pinch": {
+   "from": [
+    0.8,
+    0,
+    1
+   ],
+   "to": [
+    0.8,
+    0,
+    1.6
+   ]
+  },
+  "rotates": true,
+  "zooms": true,
+  "viewAfterGestures": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "viewAfterSwipe": {
+   "scale": 1,
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "buttons": {
+   "special": "ok",
+   "mute": "ok",
+   "muteKeys": "{}",
+   "pause": "ok",
+   "pausedMode": "paused",
+   "resume": "ok",
+   "resumedMode": "playing"
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "external": []
+  }
+ },
+ "controlPinchScale": 5
+}

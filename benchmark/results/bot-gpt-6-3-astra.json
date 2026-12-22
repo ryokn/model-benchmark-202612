@@ -1,0 +1,178 @@
+{
+ "dir": "gpt-6-3-astra",
+ "bot": {
+  "seconds": 86,
+  "fps": 59,
+  "end": {
+   "mode": "over",
+   "wave": 5,
+   "score": 21612,
+   "hp": 100,
+   "kills": 58
+  },
+  "maxCombo": 16,
+  "enemyTypes": [
+   "隕石",
+   "旋回機",
+   "突撃機",
+   "母艦",
+   "誘導弾"
+  ],
+  "powers": [
+   "火力強化"
+  ],
+  "bossAppearedAt": 81,
+  "bossClearedAt": 86,
+  "trace": [
+   {
+    "t": 0,
+    "wave": 1,
+    "hp": 100,
+    "shield": 100,
+    "score": 0,
+    "combo": 0
+   },
+   {
+    "t": 5,
+    "wave": 1,
+    "hp": 100,
+    "shield": 100,
+    "score": 360,
+    "combo": 3
+   },
+   {
+    "t": 10,
+    "wave": 1,
+    "hp": 100,
+    "shield": 100,
+    "score": 900,
+    "combo": 6
+   },
+   {
+    "t": 15,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 1300,
+    "combo": 1
+   },
+   {
+    "t": 20,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 2012,
+    "combo": 5
+   },
+   {
+    "t": 25,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 3008,
+    "combo": 8
+   },
+   {
+    "t": 30,
+    "wave": 2,
+    "hp": 100,
+    "shield": 100,
+    "score": 3756,
+    "combo": 10
+   },
+   {
+    "t": 35,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 4752,
+    "combo": 4
+   },
+   {
+    "t": 40,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 6088,
+    "combo": 8
+   },
+   {
+    "t": 45,
+    "wave": 3,
+    "hp": 100,
+    "shield": 100,
+    "score": 7516,
+    "combo": 11
+   },
+   {
+    "t": 50,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 8776,
+    "combo": 13
+   },
+   {
+    "t": 55,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 9940,
+    "combo": 5
+   },
+   {
+    "t": 60,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 11692,
+    "combo": 9
+   },
+   {
+    "t": 65,
+    "wave": 4,
+    "hp": 100,
+    "shield": 100,
+    "score": 14044,
+    "combo": 14
+   },
+   {
+    "t": 70,
+    "wave": 5,
+    "hp": 100,
+    "shield": 100,
+    "score": 15304,
+    "combo": 16
+   },
+   {
+    "t": 75,
+    "wave": 5,
+    "hp": 100,
+    "shield": 100,
+    "score": 16116,
+    "combo": 4
+   },
+   {
+    "t": 80,
+    "wave": 5,
+    "hp": 100,
+    "shield": 100,
+    "score": 17128,
+    "combo": 7
+   },
+   {
+    "t": 85,
+    "wave": 5,
+    "hp": 100,
+    "shield": 100,
+    "score": 17208,
+    "combo": 1
+   }
+  ]
+ },
+ "log": {
+  "errors": [],
+  "warnings": [],
+  "external": []
+ }
+}
